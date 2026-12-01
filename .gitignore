@@ -23,9 +23,14 @@
 hs_err_pid*
 replay_pid*
 
-# HarnessStudio 本机数据与个人资源（资源也可能是符号链接）
+# HarnessStudio 本机数据与私人知识库
 /数据
-/资源
+/资源/*
+!/资源/Skill/
+!/资源/MCP/
+!/资源/知识库/
+/资源/知识库/*
+!/资源/知识库/.gitkeep
 .DS_Store
 *.sqlite
 *.sqlite-wal

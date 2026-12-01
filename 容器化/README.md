@@ -6,5 +6,5 @@
 
 - 容器的 /studio/数据 挂载到 `/Users/xiaochen/Work/docker/docker-harnessstudio/data`。studio.sqlite 包含工作区与浏览器草稿，缓存/ 保存运行缓存与 Mac 桥接日志。
 - 原有容器版数据库已从 `/Users/xiaochen/Desktop/HarnessStudio/数据/容器版` 一致性备份到新目录。旧副本保留，新工作区写入新目录。
-- 知识库、Skill 和 MCP 分别从 `/Users/xiaochen/Work/docker/docker-harnessstudio/资源/` 的同名子目录挂载到容器 /studio/资源/ 下。桌面项目的「资源」入口是指向该目录的符号链接，两种运行方式共用同一份文件。项目代码构建上下文为 `/Users/xiaochen/Desktop/HarnessStudio/项目`。
+- 知识库、Skill 和 MCP 分别从 `/Users/xiaochen/Work/docker/docker-harnessstudio/资源/` 的同名子目录挂载到容器 /studio/资源/ 下。该挂载入口是指向桌面项目「资源」目录的符号链接，两种运行方式共用同一份文件。项目代码构建上下文为 `/Users/xiaochen/Desktop/HarnessStudio/项目`。
 - 本目录 compose.yaml 保留为独立部署样例。当前 Mac 的日常启停使用上述统一配置。
