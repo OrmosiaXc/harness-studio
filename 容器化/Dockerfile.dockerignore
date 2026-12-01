@@ -1,0 +1,6 @@
+*
+!ui
+!ui/**
+!server
+!server/**
+**/.DS_Store

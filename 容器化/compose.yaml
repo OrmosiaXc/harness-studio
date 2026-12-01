@@ -1,0 +1,27 @@
+name: harnessstudio
+services:
+  studio:
+    build:
+      args:
+        NODE_IMAGE: "${STUDIO_NODE_IMAGE:-public.ecr.aws/docker/library/node:22-bookworm-slim}"
+      context: ../项目
+      dockerfile: ../容器化/Dockerfile
+    init: true
+    restart: unless-stopped
+    user: "${STUDIO_UID:-1000}:${STUDIO_GID:-1000}"
+    environment:
+      HARNESS_MODE: container
+      HARNESS_PORT: "4272"
+      HARNESS_DATA_DIR: /studio/数据
+      HARNESS_BRIDGE_PORT: "4273"
+    ports:
+      - "127.0.0.1:4272:4272"
+    volumes:
+      - "../资源:/studio/资源"
+      - "${STUDIO_CONTAINER_DATA:-../数据/容器版}:/studio/数据"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4272/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 5s
